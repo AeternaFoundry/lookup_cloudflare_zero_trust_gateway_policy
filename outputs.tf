@@ -34,6 +34,10 @@ output "zero_trust_gateway_policy_lookup_expiration" {
   description = "Map of expiration values across all zero_trust_gateway_policy_lookup, keyed the same as var.zero_trust_gateway_policy_lookup except keys with no expiration are omitted"
   value       = { for k, v in data.cloudflare_zero_trust_gateway_policy.zero_trust_gateway_policy_lookup : k => v.expiration if v.expiration != null && length(v.expiration) > 0 }
 }
+output "zero_trust_gateway_policy_lookup_filter" {
+  description = "Map of filter values across all zero_trust_gateway_policy_lookup, keyed the same as var.zero_trust_gateway_policy_lookup except keys with no filter are omitted"
+  value       = { for k, v in data.cloudflare_zero_trust_gateway_policy.zero_trust_gateway_policy_lookup : k => v.filter if v.filter != null && length(v.filter) > 0 }
+}
 output "zero_trust_gateway_policy_lookup_filters" {
   description = "Map of filters values across all zero_trust_gateway_policy_lookup, keyed the same as var.zero_trust_gateway_policy_lookup except keys with no filters are omitted"
   value       = { for k, v in data.cloudflare_zero_trust_gateway_policy.zero_trust_gateway_policy_lookup : k => v.filters if v.filters != null && length(v.filters) > 0 }
